@@ -1,1 +1,141 @@
 
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدّي الأبطال – المستوى السادس</title>
+<style>
+:root{--bg:#e6f4fe;--card:#fff;--tx:#0d2745;--pri:#1e88e5;--ok:#1f9a3c;--bad:#d93025;--yel:#ffd21f;--mut:#5b7086;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b2b;--card:#172a40;--tx:#eef6ff;--pri:#4aa8f5;--ok:#3ccf5f;--bad:#ff6b5e;--mut:#9fb4c9}}
+:root[data-theme="dark"]{--bg:#0e1b2b;--card:#172a40;--tx:#eef6ff;--pri:#4aa8f5;--ok:#3ccf5f;--bad:#ff6b5e;--mut:#9fb4c9}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:560px;padding:16px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 18px #0002;margin-bottom:14px}
+h1{font-size:34px;text-align:center;color:var(--pri)}
+.sub{text-align:center;color:var(--mut);margin:6px 0 16px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;color:var(--tx)}
+.sb{background:var(--bg);padding:18px 8px;font-size:21px;font-weight:700;border:3px solid var(--pri)}
+.sb span{display:block;font-size:34px}
+.mix{grid-column:1/3;background:var(--yel);color:#0d2745;border-color:#e0b000}
+.bar{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-bottom:10px}
+.tm{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin-bottom:14px}
+.tm i{display:block;height:100%;background:var(--ok);width:100%}
+.q{font-size:26px;font-weight:700;line-height:1.6;margin-bottom:16px;text-align:center}
+.q.fr{direction:ltr}
+.opt{display:block;width:100%;background:var(--bg);border:3px solid var(--pri);padding:14px;font-size:23px;font-weight:700;margin-bottom:10px}
+.opt.fr{direction:ltr}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.big{font-size:64px;text-align:center}
+.sc{font-size:46px;font-weight:800;text-align:center;color:var(--pri)}
+.go{width:100%;background:var(--pri);color:#fff;padding:16px;font-size:22px;font-weight:700;margin-top:10px}
+.ft{text-align:center;color:var(--mut);font-size:15px;margin-top:6px}
+.hide{display:none}
+</style></head><body><main>
+<section id="home" class="card">
+<div class="big">🏆</div><h1>تحدّي الأبطال</h1>
+<p class="sub">أسئلة ممتعة للمستوى السادس ابتدائي – المدارس الرائدة</p>
+<div class="grid" id="subs"></div>
+<p class="sub" id="best" style="margin-top:14px"></p>
+</section>
+<section id="game" class="card hide">
+<div class="bar"><span id="lv"></span><span id="st"></span><span id="sc"></span></div>
+<div class="tm"><i id="tb"></i></div>
+<div class="sub" id="pg" style="margin:0 0 8px"></div>
+<div class="q" id="qt"></div><div id="ops"></div>
+</section>
+<section id="end" class="card hide">
+<div class="big" id="stars"></div><div class="sc" id="fs"></div>
+<p class="sub" id="msg"></p><p class="sub" id="bs"></p>
+<button class="go" id="again">🔁 العب مرة أخرى</button>
+<button class="go" id="menu" style="background:var(--ok)">🏠 القائمة الرئيسية</button>
+</section>
+<p class="ft">قناة تربوية تعليمية</p>
+</main>
+<script>
+const S={m:["الرياضيات","🔢"],f:["Français","🇫🇷"],s:["النشاط العلمي","🔬"],a:["اللغة العربية","📖"]};
+const Q=[
+["m","ما هو القاسم المشترك الأكبر (PGCD) للعددين 12 و18؟",["3","6","9","12"],1],
+["m","ما هو المضاعف المشترك الأصغر (PPCM) للعددين 4 و6؟",["10","12","24","8"],1],
+["m","25٪ من العدد 80 تساوي:",["15","20","25","30"],1],
+["m","مساحة مستطيل طوله 8 سم وعرضه 5 سم:",["13 سم²","26 سم²","40 سم²","45 سم²"],2],
+["m","أي كسر يساوي نصفاً؟",["2/3","4/8","3/5","1/4"],1],
+["m","محيط مربع طول ضلعه 7 سم:",["14 سم","21 سم","28 سم","49 سم"],2],
+["m","حجم مكعب طول حرفه 3 سم:",["9 سم³","18 سم³","27 سم³","36 سم³"],2],
+["m","أي عدد من الأعداد التالية عدد أولي؟",["9","11","15","21"],1],
+["f","Les enfants ___ à l’école.",["va","vont","allez","allons"],1],
+["f","Le pluriel de « cheval » est :",["chevals","chevaux","chevales","chevauxs"],1],
+["f","Le contraire de « grand » est :",["gros","petit","haut","long"],1],
+["f","Nous ___ (finir) nos devoirs.",["finons","finissons","finissez","finis"],1],
+["f","Le féminin de « acteur » est :",["acteure","actrice","acteuse","actrisse"],1],
+["f","Un synonyme de « content » est :",["triste","heureux","fâché","fatigué"],1],
+["f","« Rapidement » est un :",["verbe","nom","adverbe","adjectif"],2],
+["f","Quel est le verbe dans « Le chat dort » ?",["Le","chat","dort","Le chat"],2],
+["s","أي جزء من الدماغ مسؤول عن توازن الجسم؟",["المخ","المخيخ","النخاع","العصب"],1],
+["s","يتكوّن الجهاز العصبي المركزي من:",["المخ والعين","الدماغ والنخاع الشوكي","القلب والرئتين","الأعصاب فقط"],1],
+["s","سحب اليد عند لمس جسم ساخن مثال على:",["فعل إرادي","فعل منعكس","حركة بطيئة","نوم"],1],
+["s","يحمي النخاع الشوكي:",["الجمجمة","العمود الفقري","الأضلاع","الجلد"],1],
+["s","يمتصّ النبات في التركيب الضوئي غاز:",["الأكسجين","ثاني أكسيد الكربون","الهيدروجين","الأزوت"],1],
+["s","عضو الحاسة المسؤول عن الإبصار:",["الأذن","العين","الأنف","اللسان"],1],
+["s","نتحكم في الحركة الإرادية بواسطة:",["الدماغ","المعدة","الكبد","الكلية"],0],
+["s","ينقل العصب الحسي الرسالة من:",["العضلة إلى الدماغ","المستقبل الحسي إلى المركز العصبي","القلب إلى العين","الدماغ إلى العضلة"],1],
+["a","جمع كلمة «كتاب» هو:",["كتابان","كتب","كاتبون","مكتبة"],1],
+["a","ضد كلمة «قريب» هو:",["بعيد","سريع","قصير","كبير"],0],
+["a","مثنى كلمة «مهندس» هو:",["مهندسون","مهندسان","مهندسات","مهندسين"],1],
+["a","الفاعل في جملة «كتب التلميذ الدرس» هو:",["كتب","التلميذ","الدرس","لا شيء"],1],
+["a","مرادف كلمة «سعيد» هو:",["حزين","مسرور","غاضب","خائف"],1],
+["a","أي جملة التالية جملة اسمية؟",["يلعب الولد","العلم نور","ذهب أحمد","كتبت سلمى"],1],
+["a","مفرد كلمة «أقلام» هو:",["قلم","قالم","مقلمة","كلمة"],0],
+["a","الفعل في جملة «يقرأ الطفل القصة» هو:",["الطفل","القصة","يقرأ","قصة"],2]
+];
+const $=id=>document.getElementById(id);
+let qs,i,sc,lv,stk,tl,tmr,lock,sub;
+const N=8,T=15;
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>["home","game","end"].forEach(x=>$(x).classList.toggle("hide",x!==id));
+function best(){try{return +localStorage.getItem("tab")||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem("tab",v)}catch(e){}}
+function home(){
+  show("home");
+  $("subs").innerHTML=Object.keys(S).map(k=>`<button class="sb" data-k="${k}"><span>${S[k][1]}</span>${S[k][0]}</button>`).join("")+`<button class="sb mix" data-k="x"><span>🎲</span>تحدٍّ مختلط</button>`;
+  $("subs").querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.k));
+  $("best").textContent=best()?"أفضل نتيجة لك: "+best()+" نقطة ⭐":"";
+}
+function start(k){
+  sub=k;
+  qs=sh(Q.filter(q=>k==="x"||q[0]===k)).slice(0,N).map(q=>{const c=q[2][q[3]];const o=sh(q[2]);return{s:q[0],t:q[1],o,a:o.indexOf(c)}});
+  i=0;sc=0;lv=3;stk=0;show("game");ask();
+}
+function ask(){
+  const q=qs[i],fr=q.s==="f";lock=false;tl=T;
+  $("pg").textContent="السؤال "+(i+1)+" من "+qs.length+" · "+S[q.s][0];
+  $("qt").textContent=q.t;$("qt").className="q"+(fr?" fr":"");
+  $("ops").innerHTML=q.o.map((x,n)=>`<button class="opt${fr?" fr":""}" data-n="${n}">${x}</button>`).join("");
+  $("ops").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(+b.dataset.n));
+  hud();clearInterval(tmr);
+  tmr=setInterval(()=>{tl-=.1;$("tb").style.width=Math.max(tl,0)/T*100+"%";if(tl<=0)pick(-1)},100);
+}
+function hud(){$("lv").textContent="❤️".repeat(lv)||"💔";$("st").textContent=stk>1?"🔥 "+stk:"";$("sc").textContent="⭐ "+sc}
+function pick(n){
+  if(lock)return;lock=true;clearInterval(tmr);
+  const q=qs[i],b=$("ops").querySelectorAll("button");
+  b[q.a].classList.add("ok");
+  if(n===q.a){stk++;sc+=10+Math.ceil(tl)+(stk>2?5:0)}
+  else{stk=0;lv--;if(n>=0)b[n].classList.add("no")}
+  hud();
+  setTimeout(()=>{i++;(lv<=0||i>=qs.length)?fin():ask()},1300);
+}
+function fin(){
+  show("end");
+  const full=i>=qs.length&&lv>0,p=sc/(qs.length*28);
+  const st=!full?0:p>.7?3:p>.45?2:1;
+  $("stars").textContent=st?"⭐".repeat(st):"💪";
+  $("fs").textContent=sc+" نقطة";
+  $("msg").textContent=!full?"انتهت القلوب! حاول مرة أخرى، أنت قادر على ذلك":st===3?"ممتاز يا بطل! أنت نجم القسم 🌟":st===2?"أحسنت! أداء رائع":"جيّد! بالمراجعة ستتحسّن أكثر";
+  const b=best();if(sc>b){setBest(sc);$("bs").textContent="🎉 رقم قياسي جديد!"}else $("bs").textContent="أفضل نتيجة لك: "+b+" نقطة";
+}
+$("again").onclick=()=>start(sub);$("menu").onclick=home;
+home();
+</script></body></html>
